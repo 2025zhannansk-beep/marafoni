@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="aboutBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#3d3d3d"/>
+      <stop offset="100%" stop-color="#1a1a1a"/>
+    </radialGradient>
+    <radialGradient id="aboutLight" cx="30%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#c5a059" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#c5a059" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#aboutBg)"/>
+  <rect width="800" height="600" fill="url(#aboutLight)"/>
+
+  <!-- Силуэт головы -->
+  <ellipse cx="480" cy="220" rx="80" ry="90" fill="#4a4a4a" opacity="0.5"/>
+  <ellipse cx="480" cy="220" rx="80" ry="90" fill="#c5a059" opacity="0.05"/>
+
+  <!-- Плечи -->
+  <ellipse cx="480" cy="380" rx="160" ry="120" fill="#4a4a4a" opacity="0.4"/>
+  <rect x="360" y="320" width="240" height="100" rx="4" fill="#2c2c2c" opacity="0.4"/>
+
+  <!-- Блуза -->
+  <rect x="400" y="360" width="160" height="50" rx="2" fill="#d4c9bc" opacity="0.3"/>
+
+  <!-- Золотой акцент (подсветка) -->
+  <ellipse cx="360" cy="180" rx="120" ry="160" fill="#c5a059" opacity="0.06"/>
+
+  <!-- Левая часть — пустая для текста -->
+</svg>

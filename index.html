@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Студия AI Жанны Булгаковой — Бесплатный марафон прямых эфиров</title>
+  <meta name="description" content="Бесплатный 3-дневный марафон прямых эфиров 9–13 июля. Как внедрить AI в бизнес без кода и сложностей. Запись — 490 ₽.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #333;
+      background: #fff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; height: auto; }
+
+    :root {
+      --blue: #4A90E2;
+      --blue-dark: #357abd;
+      --mint: #50E3C2;
+      --mint-dark: #3bcbaa;
+      --text-dark: #333;
+      --text-muted: #666;
+      --text-light: #999;
+      --bg-light: #f8fafc;
+      --white: #fff;
+      --shadow: 0 10px 30px rgba(0,0,0,0.05);
+      --shadow-hover: 0 16px 40px rgba(0,0,0,0.08);
+      --radius: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+    section { padding: 56px 0; }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid #f0f0f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+    .logo span { color: var(--mint); }
+    nav { display: flex; gap: 12px; }
+    nav a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.25s;
+    }
+    nav a:hover { color: var(--blue); }
+
+    .btn {
+      display: inline-block;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 16px 28px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      text-align: center;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 8px 24px rgba(74,144,226,0.25);
+    }
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      box-shadow: 0 12px 32px rgba(74,144,226,0.35);
+      transform: translateY(-2px);
+    }
+    .btn-mint {
+      background: var(--mint);
+      color: var(--text-dark);
+      box-shadow: 0 8px 24px rgba(80,227,194,0.25);
+    }
+    .btn-mint:hover {
+      background: var(--mint-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(80,227,194,0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--blue);
+      border: 2px solid var(--blue);
+    }
+    .btn-outline:hover {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .hero {
+      padding: 48px 0 60px;
+      background: var(--bg-light);
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 .hl-blue { color: var(--blue); }
+    .hero h1 .hl-mint { color: var(--mint); }
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(80,227,194,0.12);
+      color: var(--mint-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .hero-actions .btn { width: 100%; text-align: center; }
+    .hero-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--blue);
+      transition: color 0.25s;
+    }
+    .hero-link:hover { color: var(--mint); }
+    .hero-link i { font-size: 0.75rem; margin-left: 4px; }
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .hero-stat-value { font-size: 1.3rem; font-weight: 700; color: var(--blue); }
+    .hero-stat-label { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.03em; }
+
+    #problem { background: var(--bg-light); }
+    .problem-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .problem-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .problem-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+    .problem-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(74,144,226,0.08);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .problem-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 3px; }
+    .problem-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    .solution-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .solution-card {
+      background: var(--white);
+      border: 1px solid #f0f0f0;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.25s, transform 0.25s;
+      position: relative;
+    }
+    .solution-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+    .solution-card .day-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mint);
+      margin-bottom: 4px;
+    }
+    .solution-card .date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .solution-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+    .solution-card p { font-size: 0.85rem; color: var(--text-muted); }
+    .solution-card .hw {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #f0f0f0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .price-block { margin: 24px 0; }
+    .price-free {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--mint);
+    }
+    .price-free small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+    .price-rec {
+      margin-top: 10px;
+    }
+    .price-rec-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .price-rec-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .timer-static {
+      display: inline-flex;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .timer-unit {
+      background: var(--bg-light);
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: center;
+      min-width: 56px;
+    }
+    .timer-unit .num { font-size: 1.25rem; font-weight: 700; color: var(--blue); }
+    .timer-unit .label { font-size: 0.65rem; text-transform: uppercase; color: var(--text-light); letter-spacing: 0.05em; }
+
+    #features { background: var(--bg-light); }
+    .features-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .feature-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .feature-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+    .feature-icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(80,227,194,0.1);
+      color: var(--mint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin: 0 auto 14px;
+    }
+    .feature-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .feature-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    .author-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+    .author-photo {
+      background: var(--bg-light);
+      border-radius: var(--radius);
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .author-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .author-text h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
+    .author-text .author-label { font-size: 0.85rem; color: var(--mint); font-weight: 600; margin-bottom: 14px; }
+    .author-text p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    .reviews-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .review-card {
+      background: var(--white);
+      border: 1px solid #f0f0f0;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .review-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .review-name { font-weight: 600; font-size: 0.9rem; }
+    .review-stars { color: #f5a623; font-size: 0.8rem; margin-bottom: 6px; }
+    .review-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+
+    .bonus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(80,227,194,0.12);
+      color: var(--mint-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+
+    #form-section { background: var(--bg-light); }
+    .form-wrapper { max-width: 500px; margin: 0 auto; text-align: center; }
+    .form-group { margin-bottom: 14px; text-align: left; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-dark);
+    }
+    .form-group input {
+      width: 100%;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      background: var(--white);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(74,144,226,0.1);
+    }
+    .form-wrapper .btn { width: 100%; margin-top: 6px; }
+    .form-disclaimer { font-size: 0.75rem; color: var(--text-light); margin-top: 12px; }
+    .form-disclaimer i { color: var(--mint); }
+
+    footer { padding: 28px 0; border-top: 1px solid #f0f0f0; }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      text-align: center;
+    }
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+    .footer-contacts a {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: color 0.25s;
+    }
+    .footer-contacts a:hover { color: var(--blue); }
+    .footer-links { display: flex; gap: 16px; font-size: 0.8rem; }
+    .footer-links a { color: var(--text-light); transition: color 0.25s; }
+    .footer-links a:hover { color: var(--blue); }
+    .footer-copy { font-size: 0.75rem; color: var(--text-light); }
+
+    @media (min-width: 768px) {
+      section { padding: 80px 0; }
+      h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+      .hero { padding: 64px 0 80px; }
+      .hero-actions { flex-direction: row; }
+      .hero-actions .btn { width: auto; }
+      .hero-actions .btn:first-child { min-width: 280px; }
+      .problem-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .problem-card { flex-direction: column; text-align: center; }
+      .problem-icon { margin: 0 auto; }
+      .solution-grid { grid-template-columns: repeat(3, 1fr); }
+      .features-grid { grid-template-columns: repeat(3, 1fr); }
+      .author-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+      .author-photo { height: 360px; }
+      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { flex-direction: row; justify-content: space-between; text-align: left; }
+    }
+
+    @media (max-width: 420px) {
+      .header-inner { flex-direction: column; gap: 8px; }
+      nav { gap: 16px; }
+      nav a { font-size: 0.8rem; }
+      .hero h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo"><i class="fas fa-robot" style="margin-right:6px;color:var(--mint);"></i>AI<span>Studio</span></div>
+      <nav>
+        <a href="#hero">О марафоне</a>
+        <a href="#solution">Программа</a>
+        <a href="#author">Автор</a>
+        <a href="#reviews">Отзывы</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-badge"><i class="fas fa-broadcast-tower"></i> Бесплатный марафон прямых эфиров</div>
+      <h1>
+        Освободите <span class="hl-blue">до 15 часов</span> в неделю —<br>
+        <span class="hl-mint">без найма и сложных технологий</span>
+      </h1>
+      <p class="hero-sub">
+        3 прямых эфира с Жанной Булгаковой. Без кода, без воды, без риска. 
+        Подключайтесь 9, 11 и 13 июля в 15:00 Мск.
+      </p>
+      <div class="hero-actions">
+        <a href="tg://resolve?domain=Zhanna_Bulgakova_AI" target="_blank" class="btn btn-mint" rel="noopener noreferrer"><i class="fab fa-telegram" style="margin-right:6px;"></i>Записаться на марафон бесплатно</a>
+        <a href="tg://resolve?domain=Zhanna_Bulgakova_AI" target="_blank" class="hero-link" rel="noopener noreferrer">Купить запись марафона за 490 ₽ <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hero-stat-value">3 эфира</div><div class="hero-stat-label">по 90 мин</div></div>
+        <div><div class="hero-stat-value">бесплатно</div><div class="hero-stat-label">участие</div></div>
+        <div><div class="hero-stat-value">9–13</div><div class="hero-stat-label">июля</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="container">
+      <h2>Знакомо?</h2>
+      <p class="section-desc">Три причины, почему вы всё ещё не делегируете рутину AI.</p>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="problem-icon"><i class="fas fa-coins"></i></div>
+          <div>
+            <h3>Сливаю бюджет на таргет и найм сотрудников</h3>
+            <p>Деньги уходят, а результата нет. AI-агент стоит копейки и работает без выходных.</p>
+          </div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon"><i class="fas fa-chart-simple"></i></div>
+          <div>
+            <h3>Не понимаю аналитику и теряю время на рутине</h3>
+            <p>Отчёты, рассылки, согласования — всё это можно делегировать за 15 минут настройки.</p>
+          </div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon"><i class="fas fa-face-frown"></i></div>
+          <div>
+            <h3>Боюсь начинать работать с нейросетями</h3>
+            <p>Кажется, что это сложно. На марафоне вы создадите своего первого AI-сотрудника без кода.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="solution">
+    <div class="container">
+      <h2>Программа прямых эфиров</h2>
+      <p class="section-desc">Три дня, три темы. Каждый эфир — это готовая схема, которую вы применяете сразу.</p>
+      <div class="solution-grid">
+        <div class="solution-card">
+          <div class="day-badge">день 1</div>
+          <div class="date">9 июля, 15:00 Мск</div>
+          <h3>Диагностика: как AI может сэкономить вам до 15 часов в неделю</h3>
+          <p>Разберёте свои процессы, найдёте узкие места и получите карту автоматизации под ваш бизнес. Поймёте, какие задачи можно делегировать уже завтра.</p>
+          <div class="hw"><i class="fas fa-book-open" style="color:var(--mint);width:16px;"></i> ДЗ: провести диагностику своей деятельности (гайд пришлю)</div>
+        </div>
+        <div class="solution-card">
+          <div class="day-badge">день 2</div>
+          <div class="date">11 июля, 15:00 Мск</div>
+          <h3>Собираем первого AI-агента за 90 минут</h3>
+          <p>Прямо в эфире настраиваете агента под свою задачу. Без кода, без установки, без специальных знаний. Просто повторяете за мной.</p>
+          <div class="hw"><i class="fas fa-book-open" style="color:var(--mint);width:16px;"></i> ДЗ: собрать своего агента (гайд дадим)</div>
+        </div>
+        <div class="solution-card">
+          <div class="day-badge">день 3</div>
+          <div class="date">13 июля, 15:00 Мск</div>
+          <h3>Обсуждение результатов, ответы на вопросы. Как легко начать работать с нейросетью как с партнёром</h3>
+          <p>Разбираем ваши ДЗ, отвечаю на вопросы. Обсуждаем как сделать AI своим партнёром в бизнесе — без страха и сложностей.</p>
+        </div>
+      </div>
+
+      <div class="price-block" id="price">
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:4px;">Участие в прямых эфирах</p>
+        <div class="price-free">Бесплатно</div>
+        <div class="price-rec">
+          <p class="price-rec-label">Запись марафона (все 3 эфира)</p>
+          <div class="price-rec-value">490 ₽</div>
+        </div>
+        <div class="timer-static">
+          <div class="timer-unit"><div class="num">9</div><div class="label">дней</div></div>
+          <div class="timer-unit"><div class="num">12</div><div class="label">часов</div></div>
+          <div class="timer-unit"><div class="num">44</div><div class="label">мин</div></div>
+          <div class="timer-unit"><div class="num">10</div><div class="label">сек</div></div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-light);margin-top:8px;">Старт 9 июля, 15:00 Мск</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <h2>Почему стоит прийти</h2>
+      <p class="section-desc">Марафон для тех, кто хочет реальных результатов, а не теории.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+          <h3>Структура</h3>
+          <p>Пошаговая система внедрения AI, а не хаотичные советы из интернета.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+          <h3>Инструменты</h3>
+          <p>Готовые промпты и шаблоны, которые работают сразу — берите и используйте.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-comments"></i></div>
+          <h3>Поддержка</h3>
+          <p>Закрытый чат и ответы на вопросы в реальном времени. Вы не остаётесь один.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="author">
+    <div class="container author-grid">
+      <div class="author-photo">
+        <img src="assets/img/photo_2026-01-05_22-21-23.jpg"
+             alt="Жанна Булгакова — портрет в деловом стиле, тёплый студийный свет, графитовый фон">
+      </div>
+      <div class="author-text">
+        <h3>Жанна Булгакова</h3>
+        <div class="author-label">Основатель студии AI-агентов. 30 лет в предпринимательстве.</div>
+        <p>
+          Создаю AI-агентов ручной работы, а не шаблонных ботов. На этом марафоне я покажу вам как внедрять AI в реальный бизнес без потерь! 
+          Без сложной терминологии. Без страха. Только практика.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="container">
+      <h2>Что говорят участники</h2>
+      <p class="section-desc">Те, кто уже прошёл марафон, делятся впечатлениями.</p>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">А</div>
+            <div>
+              <div class="review-name">Анна, владелец маникюрной студии</div>
+              <div class="review-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="review-text">
+            «Я боялась, что нейросети — это для программистов. После второго эфира настроила агента, который сам записывает клиентов и отвечает на вопросы. Освободила 10 часов в неделю. Спасибо, Жанна!»
+          </p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">М</div>
+            <div>
+              <div class="review-name">Михаил, эксперт по маркетингу</div>
+              <div class="review-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="review-text">
+            «Пересмотрел кучу курсов по AI — везде вода и сложные термины. У Жанны всё иначе: сразу дали готовые промпты, и агент заработал через 20 минут. Теперь закупаю ещё 2 агентов под отделы.»
+          </p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">Е</div>
+            <div>
+              <div class="review-name">Елена, фрилансер-дизайнер</div>
+              <div class="review-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="review-text">
+            «До марафона тратила по 3 часа в день на переписку с заказчиками. Сейчас этим занимается AI-агент, а я сосредоточилась на творчестве. Эфиры очень живые, без воды. Всем рекомендую!»
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="form-section">
+    <div class="container">
+      <div class="form-wrapper">
+        <div class="bonus-badge" style="margin:0 auto 14px;">
+          <i class="fas fa-gift"></i> Участие бесплатно
+        </div>
+        <h2>Запишитесь на марафон</h2>
+        <p class="section-desc" style="margin:0 auto 1.5rem;">
+          Напишите мне в Telegram — я добавлю вас в чат участников, пришлю напоминание и ссылку на эфир.
+        </p>
+        <a href="tg://resolve?domain=Zhanna_Bulgakova_AI" target="_blank" class="btn btn-mint" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;">
+          <i class="fab fa-telegram" style="font-size:1.2rem;"></i> Написать в Telegram
+        </a>
+        <p class="form-disclaimer" style="margin-top:16px;">
+          <i class="fas fa-check-circle" style="color:var(--mint);"></i> Для оплаты записи — тоже в Telegram
+        </p>
+        <p style="font-size:0.75rem;color:var(--text-light);margin-top:4px;">
+          Если ссылка не открывает Telegram, скопируйте <strong>@Zhanna_Bulgakova_AI</strong> в поиск приложения
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-contacts">
+        <a href="mailto:2015zhannansk@gmail.com"><i class="fas fa-envelope" style="margin-right:4px;"></i>2015zhannansk@gmail.com</a>
+        <a href="tel:+79952723011"><i class="fas fa-phone" style="margin-right:4px;"></i>+7-995-272-3011</a>
+        <a href="tg://resolve?domain=Zhanna_Bulgakova_AI" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram" style="margin-right:4px;color:var(--blue);"></i>@Zhanna_Bulgakova_AI</a>
+      </div>
+      <div class="footer-links">
+        <a href="#">Политика конфиденциальности</a>
+      </div>
+      <p class="footer-copy">© 2026 Студия AI Жанны Булгаковой. Все права защищены.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

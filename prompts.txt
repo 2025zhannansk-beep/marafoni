@@ -1,0 +1,60 @@
+===================================================
+ПРОМПТЫ ДЛЯ ГЕНЕРАЦИИ ИЗОБРАЖЕНИЙ
+===================================================
+
+Сервисы: Midjourney / DALL-E 3 / Flux Pro / Firefly
+Все изображения следует конвертировать в WebP перед загрузкой в assets/img/.
+
+---------------------------------------------------
+1. HERO-БЛОК (16:9)
+---------------------------------------------------
+Размер: 2048×1152 px
+Поле зрения: широкий кадр, много воздуха справа
+
+Промпт:
+Photorealistic portrait of a confident businesswoman aged 45+, wearing a grey tailored suit, sitting at a wooden desk with a laptop. Soft natural daylight from the left window. Calm gaze directed slightly away from camera. White ceramic cup and notebook on desk. Blurred modern office background. Muted tones, graphite shadows, warm golden highlights. Minimalist composition, 40% negative space on the right side for text overlay. High-end editorial photography style --ar 16:9
+
+→ Сохранить как: assets/img/hero.webp
+
+Альтернативы (если первый не подошёл):
+A) Woman in grey blazer standing near window, arms crossed, soft smile. Office background blurred. Left side composition. --ar 16:9
+B) Close-up portrait of businesswoman at desk, hands on keyboard, coffee cup right side. Soft natural light. --ar 16:9
+
+---------------------------------------------------
+2. ПОРТРЕТ АВТОРА (4:3)
+---------------------------------------------------
+Размер: 800×600 px (либо 1200×900)
+Кадр: полупрофиль, плечи и голова
+
+Промпт:
+Professional headshot of a woman aged 45+ in three-quarter profile. Warm studio lighting, dark graphite background. Friendly but confident expression. Beige blouse and dark blazer. Space for text on the left side. Premium boutique consulting aesthetic, soft focus, warm copper accents in lighting --ar 4:3
+
+→ Сохранить как: assets/img/about.webp
+
+Альтернативы:
+A) Woman smiling naturally, slightly angled, dark warm background. Soft key light from right --ar 4:3
+B) Portrait against warm beige wall, indirect natural light, thoughtful expression --ar 4:3
+
+---------------------------------------------------
+3. БОНУС — МОКАП ПЛАНШЕТА (16:9)
+---------------------------------------------------
+Размер: 2048×1152 px
+Кадр: планшет лежит на столе, рядом кофе
+
+Промпт:
+Minimalist mockup of a tablet on a wooden desk next to a white coffee cup. Screen displays a clean PDF report with growth chart and Russian text "Где вы теряете 15 часов". Soft overhead lighting, no screen glare. Muted color palette, graphite and gold accents. High-resolution product photography style --ar 16:9
+
+→ Сохранить как: assets/img/bonus.webp
+
+Альтернативы:
+A) Laptop on desk, PDF report open with chart, notebook nearby, top-down angle --ar 16:9
+B) Tablet held by hands, screen visible with chart, clean background --ar 16:9
+
+===================================================
+ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ
+===================================================
+- Соотношение: Hero / Bonus → 16:9 | About → 4:3
+- Разрешение: минимум 2048×1152 (desktop)
+- Формат: WebP (сжатие 80-85%)
+- Цветокоррекция: приглушённые тона, тёплый золотой блик, графитовые тени
+- Не использовать: холодный синий свет, 3D-рендеры, мультяшность, абстракции

@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Курс по цифровому маркетингу — старт с нуля</title>
+  <meta name="description" content="Бесплатный первый модуль. Освойте цифровой маркетинг без сложной терминологии. 3 видеомодуля + проверка домашек.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #333;
+      background: #fff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== COLORS ===== */
+    :root {
+      --blue: #4A90E2;
+      --blue-dark: #357abd;
+      --mint: #50E3C2;
+      --mint-dark: #3bcbaa;
+      --text-dark: #333;
+      --text-muted: #666;
+      --text-light: #999;
+      --bg-light: #f8fafc;
+      --white: #fff;
+      --shadow-sm: 0 10px 30px rgba(0,0,0,0.05);
+      --shadow-hover: 0 16px 40px rgba(0,0,0,0.08);
+      --radius: 16px;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-desc {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+    }
+
+    section {
+      padding: 60px 0;
+    }
+
+    /* ===== HEADER / NAV ===== */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid #f0f0f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--blue);
+    }
+
+    .logo span {
+      color: var(--mint);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.25s;
+    }
+
+    nav a:hover {
+      color: var(--blue);
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 16px 32px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 8px 24px rgba(74, 144, 226, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      box-shadow: 0 12px 32px rgba(74, 144, 226, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .btn-mint {
+      background: var(--mint);
+      color: var(--text-dark);
+      box-shadow: 0 8px 24px rgba(80, 227, 194, 0.25);
+    }
+
+    .btn-mint:hover {
+      background: var(--mint-dark);
+      box-shadow: 0 12px 32px rgba(80, 227, 194, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--blue);
+      border: 2px solid var(--blue);
+    }
+
+    .btn-outline:hover {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 60px 0 80px;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5.5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 .highlight-blue {
+      color: var(--blue);
+    }
+
+    .hero h1 .highlight-mint {
+      color: var(--mint);
+    }
+
+    .hero-sub {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-visual {
+      background: var(--bg-light);
+      border-radius: var(--radius);
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      border: 2px dashed #e0e0e0;
+    }
+
+    /* ===== PROBLEM ===== */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .problem-card {
+      background: var(--bg-light);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+
+    .problem-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
+    }
+
+    .problem-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(74, 144, 226, 0.08);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .problem-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .problem-card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== SOLUTION ===== */
+    .solution-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .solution-card {
+      background: var(--white);
+      border: 1px solid #f0f0f0;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+
+    .solution-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
+    }
+
+    .solution-card .num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--mint);
+      margin-bottom: 8px;
+    }
+
+    .solution-card h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .solution-card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== FEATURES ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid #f0f0f0;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+
+    .feature-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(80, 227, 194, 0.1);
+      color: var(--mint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin: 0 auto 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== REVIEWS ===== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--bg-light);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .review-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .review-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .review-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .review-stars {
+      color: #f5a623;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    /* ===== FORM ===== */
+    .form-section {
+      background: var(--bg-light);
+    }
+
+    .form-wrapper {
+      max-width: 540px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-dark);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      background: var(--white);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
+    }
+
+    .form-wrapper .btn {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .form-disclaimer {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-top: 12px;
+    }
+
+    .form-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(80, 227, 194, 0.12);
+      color: var(--mint-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 32px 0;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-inner a {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      transition: color 0.25s;
+    }
+
+    .footer-inner a:hover {
+      color: var(--blue);
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    /* ===== RESPONSIVE TABLET (768px+) ===== */
+    @media (min-width: 768px) {
+      section { padding: 80px 0; }
+
+      .hero-grid {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .hero-text { flex: 1.1; }
+      .hero-visual { flex: 0.9; height: 340px; }
+
+      .problem-grid { grid-template-columns: repeat(3, 1fr); }
+      .problem-card { flex-direction: column; text-align: center; }
+      .problem-icon { margin: 0 auto; }
+
+      .solution-grid { grid-template-columns: repeat(3, 1fr); }
+
+      .features-grid { grid-template-columns: repeat(3, 1fr); }
+
+      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    /* ===== RESPONSIVE DESKTOP (1024px+) ===== */
+    @media (min-width: 1024px) {
+      .hero { padding: 80px 0 100px; }
+      .hero-visual { height: 420px; }
+    }
+
+    /* ===== MOBILE NAV ADJUSTMENTS ===== */
+    @media (max-width: 480px) {
+      .header-inner { flex-direction: column; gap: 10px; }
+      nav { gap: 16px; flex-wrap: wrap; justify-content: center; }
+      nav a { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo">Digital<span>M</span>arketer</div>
+      <nav>
+        <a href="#hero">О курсе</a>
+        <a href="#solution">Программа</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#cta">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>
+          Цифровой маркетинг<br>
+          <span class="highlight-blue">с нуля</span> — без<br>
+          <span class="highlight-mint">сложной терминологии</span>
+        </h1>
+        <p class="hero-sub">
+          Без сложной терминологии. Без риска. Просто начни с бесплатного модуля.
+        </p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn btn-primary">Скачать первый модуль бесплатно</a>
+          <a href="#solution" class="btn btn-outline">Узнать программу</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-value">3</div>
+            <div class="hero-stat-label">видеомодуля</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">42</div>
+            <div class="hero-stat-label">дня практики</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">500+</div>
+            <div class="hero-stat-label">учеников</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <i class="fas fa-play-circle" style="font-size: 3rem; color: var(--blue); opacity: 0.3; margin-right: 12px;"></i>
+        Превью курса
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROBLEM ===== -->
+  <section class="bg-light" style="background: var(--bg-light);" id="problem">
+    <div class="container">
+      <h2>Знакомо?</h2>
+      <p class="section-desc">Три причины, почему новички теряют деньги и время в маркетинге.</p>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="problem-icon"><i class="fas fa-coins"></i></div>
+          <div>
+            <h3>Сливаю бюджет на таргет</h3>
+            <p>Запускаю рекламу, а продаж нет. Деньги уходят в пустую, потому что не понимаю, как настраивать и анализировать.</p>
+          </div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon"><i class="fas fa-chart-simple"></i></div>
+          <div>
+            <h3>Не понимаю аналитику</h3>
+            <p>Метрики, воронки, LTV — всё это кажется китайской грамотой. Хочется простых объяснений без заумных терминов.</p>
+          </div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon"><i class="fas fa-face-frown"></i></div>
+          <div>
+            <h3>Боюсь начинать</h3>
+            <p>Кажется, что маркетинг — это сложно и дорого. Страшно ошибиться и потерять последние деньги на экспериментах.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOLUTION ===== -->
+  <section id="solution">
+    <div class="container">
+      <h2>Как устроен курс</h2>
+      <p class="section-desc">Три видеомодуля + домашние задания с проверкой. Всё по полочкам, без воды.</p>
+      <div class="solution-grid">
+        <div class="solution-card">
+          <div class="num">01</div>
+          <h3>Базовый модуль — бесплатно</h3>
+          <p>Разберётесь с основами: аудитория, каналы, бюджет. После первого урока настроите первую рекламную кампанию.</p>
+        </div>
+        <div class="solution-card">
+          <div class="num">02</div>
+          <h3>Запуск и аналитика</h3>
+          <p>Научитесь запускать таргет и контекст, читать метрики и не сливать бюджет. Домашку проверит куратор.</p>
+        </div>
+        <div class="solution-card">
+          <div class="num">03</div>
+          <h3>Масштабирование</h3>
+          <p>Упакуете воронку под автоворонку, подключите ретаргетинг и выйдете на окупаемость. Результат — готовая система.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section style="background: var(--bg-light);">
+    <div class="container">
+      <h2>Почему это сработает</h2>
+      <p class="section-desc">Курс построен так, чтобы вы сразу применяли знания на практике.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+          <h3>Структура</h3>
+          <p>Никакой каши. Каждый модуль ведёт к конкретному результату. Шаг за шагом — от теории к запуску.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+          <h3>Инструменты</h3>
+          <p>Работаем только с тем, что реально нужно новичку: VK Ads, Яндекс.Директ, базовые аналитические сервисы.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-comments"></i></div>
+          <h3>Поддержка</h3>
+          <p>Проверка домашних заданий, ответы на вопросы в чате. Вы не остаётесь один на один с материалом.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section id="reviews">
+    <div class="container">
+      <h2>Отзывы учеников</h2>
+      <p class="section-desc">Ребята, которые уже прошли курс, делятся результатами.</p>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">А</div>
+            <div>
+              <div class="review-name">Анна</div>
+              <div class="review-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="review-text">
+            [Вставить отзыв от заказчика]<br>
+            «До курса боялась даже слово „таргет“ произнести. После первого модуля запустила рекламу и получила первые заявки. Очень рада, что решилась!»
+          </p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">М</div>
+            <div>
+              <div class="review-name">Максим</div>
+              <div class="review-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="review-text">
+            [Вставить отзыв от заказчика]<br>
+            «Перепробовал кучу курсов — везде вода. Здесь сразу дают инструменты и проверяют домашки. Через 2 недели после старта окупил стоимость в 3 раза.»
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FORM ===== -->
+  <section class="form-section" id="cta">
+    <div class="container">
+      <div class="form-wrapper">
+        <div class="form-badge">
+          <i class="fas fa-gift"></i> Бесплатный первый модуль
+        </div>
+        <h2>Начните прямо сейчас</h2>
+        <p class="section-desc" style="margin: 0 auto 2rem;">
+          Скачайте первый модуль бесплатно и сделайте первый шаг в маркетинге.
+        </p>
+        <form action="#" method="POST">
+          <div class="form-group">
+            <label for="name">Имя</label>
+            <input type="text" id="name" name="name" placeholder="Анна" required>
+          </div>
+          <div class="form-group">
+            <label for="contact">Email или телефон</label>
+            <input type="text" id="contact" name="contact" placeholder="example@mail.ru / +7 999 123-45-67" required>
+          </div>
+          <button type="submit" class="btn btn-mint">
+            Скачать первый модуль бесплатно
+          </button>
+        </form>
+        <p class="form-disclaimer">
+          <i class="fas fa-check-circle" style="color: var(--mint);"></i>
+          Бонус: чек-лист ошибок придет на почту
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-contacts">
+        <a href="mailto:hello@digitalmarketer.ru">hello@digitalmarketer.ru</a>
+        <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 DigitalMarketer. Все права защищены.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

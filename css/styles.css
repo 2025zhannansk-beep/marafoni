@@ -1,0 +1,355 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1a1a1a;
+  background: #f5f0eb;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== BRAND PALETTE ===== */
+:root {
+  --graphite: #2c2c2c;
+  --graphite-light: #3d3d3d;
+  --gold: #c5a059;
+  --gold-light: #d4a373;
+  --cream: #f5f0eb;
+  --cream-dark: #e8e0d6;
+  --white: #ffffff;
+  --text: #1a1a1a;
+  --text-muted: #5a5a5a;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: var(--graphite);
+  color: var(--white);
+}
+
+.btn--primary:hover {
+  background: var(--gold);
+  color: var(--graphite);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--graphite);
+  border: 2px solid var(--graphite);
+}
+
+.btn--secondary:hover {
+  background: var(--graphite);
+  color: var(--white);
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 50%;
+  filter: saturate(0.85) contrast(1.05);
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(245, 240, 235, 0.92) 0%,
+    rgba(245, 240, 235, 0.7) 35%,
+    rgba(245, 240, 235, 0.3) 55%,
+    transparent 70%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  padding: 2rem 4rem;
+  margin-right: auto;
+}
+
+.hero__title {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--graphite);
+  margin-bottom: 1.2rem;
+}
+
+.hero__accent {
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.hero__subtitle {
+  font-size: clamp(1rem, 2vw, 1.375rem);
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  max-width: 380px;
+}
+
+/* ===== ABOUT ===== */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 80vh;
+  background: var(--cream);
+}
+
+.about__photo {
+  overflow: hidden;
+}
+
+.about__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+  filter: saturate(0.85) contrast(1.02);
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem;
+  background: var(--graphite);
+  color: var(--white);
+}
+
+.about__title {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.about__lead {
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 300;
+  color: var(--cream-dark);
+  margin-bottom: 2rem;
+  max-width: 420px;
+}
+
+.about__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.about__list li {
+  position: relative;
+  padding-left: 1.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--cream);
+}
+
+.about__list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ===== BONUS ===== */
+.bonus {
+  position: relative;
+  width: 100%;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.bonus__image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bonus__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+  filter: saturate(0.8) contrast(1.05);
+}
+
+.bonus__content {
+  position: relative;
+  z-index: 1;
+  max-width: 500px;
+  padding: 2rem 4rem;
+  margin-left: auto;
+  text-align: right;
+}
+
+.bonus__badge {
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--graphite);
+  margin-bottom: 1rem;
+}
+
+.bonus__title {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 600;
+  color: var(--graphite);
+  margin-bottom: 1rem;
+}
+
+.bonus__desc {
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  line-height: 1.5;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .about__photo {
+    min-height: 50vh;
+  }
+
+  .about__text {
+    padding: 3rem 2rem;
+  }
+
+  .hero__content,
+  .bonus__content {
+    padding: 2rem;
+  }
+
+  .hero__content {
+    max-width: 420px;
+  }
+
+  .bonus__content {
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 90vh;
+  }
+
+  .hero__image img {
+    object-position: 40% 50%;
+  }
+
+  .hero__overlay {
+    background: linear-gradient(
+      to top,
+      rgba(245, 240, 235, 0.95) 0%,
+      rgba(245, 240, 235, 0.85) 40%,
+      rgba(245, 240, 235, 0.4) 70%,
+      transparent 90%
+    );
+  }
+
+  .hero__content {
+    max-width: 100%;
+    padding: 1.5rem;
+    margin-top: auto;
+    margin-right: 0;
+    margin-bottom: 2rem;
+  }
+
+  .bonus__content {
+    max-width: 100%;
+    padding: 1.5rem;
+    margin-left: 0;
+    margin-top: auto;
+    margin-bottom: 2rem;
+    text-align: left;
+  }
+
+  .bonus__image img {
+    object-position: 50% 50%;
+  }
+
+  .bonus__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(245, 240, 235, 0.95) 0%,
+      rgba(245, 240, 235, 0.6) 50%,
+      transparent 80%
+    );
+  }
+}
